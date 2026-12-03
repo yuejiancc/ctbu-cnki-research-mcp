@@ -8,6 +8,7 @@ from cnki_mcp_server import (
     BrowserPool,
     PaperRegistry,
     _clean_article_html,
+    _get_login_status,
     _is_cnki_url,
     _online_read_params,
 )
@@ -43,6 +44,24 @@ class CoreTests(unittest.TestCase):
         ])
         self.assertEqual(params["filename"], "A")
         self.assertEqual(params["invoice"], "token")
+
+
+class LoginStatusTests(unittest.IsolatedAsyncioTestCase):
+    async def test_reports_chongqing_technology_and_business_university(self):
+        page = MagicMock(goto=AsyncMock())
+        page.context.cookies = AsyncMock(return_value=[{"domain": ".cnki.net"}])
+        body_text = AsyncMock()
+        page.locator.return_value.inner_text = body_text
+
+        with patch("cnki_mcp_server.random_delay", new=AsyncMock()):
+            body_text.return_value = "欢迎您，重庆工商大学机构用户"
+            status = await _get_login_status(page)
+            self.assertEqual(status["institution_visible"], "重庆工商大学")
+            self.assertTrue(status["cnki_session_present"])
+
+            body_text.return_value = "欢迎您，华中科技大学机构用户"
+            status = await _get_login_status(page)
+            self.assertIsNone(status["institution_visible"])
 
 
 class BrowserPoolTests(unittest.IsolatedAsyncioTestCase):

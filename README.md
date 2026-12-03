@@ -1,8 +1,8 @@
-# HUST CNKI Research MCP
+# CTBU CNKI Research MCP
 
 让 Codex、Claude Code 或 WorkBuddy 帮你检索、阅读和引用中国知网论文。
 
-本项目适用于华中科技大学机构统一认证（HUST SSO）。它会使用一个独立的 Chrome 用户目录保存登录状态；通常只需登录一次，之后重启 Agent 也能继续使用。
+本项目适用于重庆工商大学机构统一认证（CTBU SSO）。它会使用一个独立的 Chrome 用户目录保存登录状态；通常只需登录一次，之后重启 Agent 也能继续使用。
 
 > 本文先给出 Windows 10/11 的小白安装方法。熟悉 Python 的用户可直接跳到最后的[手动安装](#手动安装源码开发者)。
 
@@ -11,10 +11,10 @@
 如果你已经装好了 **Codex、Claude Code、WorkBuddy 或其他支持 MCP 的 Agent**，不需要自己阅读后面的安装步骤。直接把下面这句话完整复制给它：
 
 ```text
-帮我安装 https://github.com/graywind-labs/hust-cnki-research-mcp.git 并接入这个 MCP，同时安装所有所需依赖。请自动识别当前 Agent 所需的 MCP 配置方式，完成安装、配置和连接验证；需要我在 Chrome 中登录华中科技大学统一认证和知网时，再提示我操作。
+帮我安装 https://github.com/yuejiancc/ctbu-cnki-research-mcp.git 并接入这个 MCP，同时安装所有所需依赖。请自动识别当前 Agent 所需的 MCP 配置方式，完成安装、配置和连接验证；需要我在 Chrome 中登录重庆工商大学统一认证和知网时，再提示我操作。
 ```
 
-也就是告诉它：帮我安装 [graywind-labs/hust-cnki-research-mcp](https://github.com/graywind-labs/hust-cnki-research-mcp.git)、接入 MCP，并安装全部依赖。
+也就是告诉它：帮我安装 [yuejiancc/ctbu-cnki-research-mcp](https://github.com/yuejiancc/ctbu-cnki-research-mcp.git)、接入 MCP，并安装全部依赖。
 
 接下来只需：
 
@@ -42,7 +42,7 @@
 2. **Google Chrome**：用于登录学校 SSO 和访问知网；
 3. **一个支持 MCP 的 Agent**：Codex、Claude Code 或 WorkBuddy 等，任选其一。
 
-另外，你需要能正常访问华中科技大学统一认证和学校已订阅的知网资源。校外访问是否可用取决于学校当前的访问政策。
+另外，你需要能正常访问重庆工商大学统一认证和学校已订阅的知网资源。校外访问是否可用取决于学校当前的访问政策。
 
 ### 1. 安装 Python
 
@@ -83,7 +83,7 @@ winget install -e --id Google.Chrome
 在 PowerShell 中复制并运行这一整行：
 
 ```powershell
-py -3.11 -m pip install --user --upgrade "https://github.com/graywind-labs/hust-cnki-research-mcp/archive/refs/heads/main.zip"
+py -3.11 -m pip install --user --upgrade "https://github.com/yuejiancc/ctbu-cnki-research-mcp/archive/refs/heads/main.zip"
 ```
 
 等待命令执行完成。以后项目更新时，再运行一次相同命令即可升级。
@@ -98,12 +98,12 @@ py -3.11 -m cnki_mcp_server --login
 
 随后会打开一个专用 Chrome 窗口：
 
-1. 在知网页面选择机构“华中科技大学”；
+1. 在知网页面选择机构“重庆工商大学”；
 2. 在学校统一认证页面完成登录；
 3. 登录后回到知网页面；
 4. 回到终端，按提示确认完成。
 
-这个专用窗口使用独立登录档案，不会修改你平时使用的 Chrome 资料。登录档案默认保存在 `%LOCALAPPDATA%\CNKIResearchMCP\browser-profile`。如果以后登录过期，只需重新执行上面的登录命令。
+这个专用窗口使用独立登录档案，不会修改你平时使用的 Chrome 资料。登录档案默认保存在 `%LOCALAPPDATA%\CNKIResearchMCP\browser-profile-ctbu`。首次切换到重庆工商大学时，请在新档案中登录一次。若登录过期，重新执行上面的登录命令。
 
 ## 第三步：接入你的 Agent
 
@@ -170,7 +170,7 @@ WorkBuddy 官方文档目前使用 URL 添加 MCP，因此要先启动本机服�
 通常是安装 MCP 时使用了另一套 Python。重新执行：
 
 ```powershell
-py -3.11 -m pip install --user --upgrade "https://github.com/graywind-labs/hust-cnki-research-mcp/archive/refs/heads/main.zip"
+py -3.11 -m pip install --user --upgrade "https://github.com/yuejiancc/ctbu-cnki-research-mcp/archive/refs/heads/main.zip"
 ```
 
 ### 没有弹出 Chrome，或提示找不到 Chrome
@@ -236,8 +236,8 @@ WorkBuddy 的 HTTP 模式默认仅监听本机地址。请勿将监听地址改�
 手动方式放在这里，普通用户不需要执行。
 
 ```powershell
-git clone https://github.com/graywind-labs/hust-cnki-research-mcp.git
-cd hust-cnki-research-mcp
+git clone https://github.com/yuejiancc/ctbu-cnki-research-mcp.git
+cd ctbu-cnki-research-mcp
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e .
 ```
